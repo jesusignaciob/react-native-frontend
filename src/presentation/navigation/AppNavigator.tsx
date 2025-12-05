@@ -71,7 +71,7 @@ const MainNavigator = () => {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarLabel: 'Home',
+          tabBarLabel: 'Inicio',
         }}
       />
       {isSeller && (
@@ -96,14 +96,14 @@ const MainNavigator = () => {
         name="Products"
         component={ProductsListScreen}
         options={{
-          tabBarLabel: 'Products',
+          tabBarLabel: 'Productos',
         }}
       />
       <MainTab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarLabel: 'Profile',
+          tabBarLabel: 'Perfil',
         }}
       />
     </MainTab.Navigator>
@@ -133,7 +133,7 @@ const AppNavigator: React.FC = () => {
               component={ProductDetailScreen}
               options={{
                 headerShown: true,
-                title: 'Product Details',
+                title: 'Detalles del Producto',
               }}
             />
             <Stack.Screen

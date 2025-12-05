@@ -30,9 +30,9 @@ const ProductDetailScreen: React.FC = () => {
     setTimeout(() => {
       const mockProduct: Product = {
         id: productId,
-        name: `Product ${productId}`,
+        name: `Producto ${productId}`,
         description:
-          'This is a detailed description of the product. It includes all the important information about the product features, specifications, and benefits.',
+          'Esta es una descripción detallada del producto. Incluye toda la información importante sobre las características, especificaciones y beneficios del producto.',
         price: 29.99,
       };
       setProduct(mockProduct);
@@ -44,7 +44,7 @@ const ProductDetailScreen: React.FC = () => {
     return (
       <Container>
         <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading product details...</Text>
+          <Text style={styles.loadingText}>Cargando detalles del producto...</Text>
         </View>
       </Container>
     );
@@ -54,7 +54,7 @@ const ProductDetailScreen: React.FC = () => {
     return (
       <Container>
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>Product not found</Text>
+          <Text style={styles.emptyText}>Producto no encontrado</Text>
         </View>
       </Container>
     );
@@ -69,33 +69,33 @@ const ProductDetailScreen: React.FC = () => {
         </Card>
 
         <Card style={styles.descriptionCard}>
-          <Text style={styles.sectionTitle}>Description</Text>
+          <Text style={styles.sectionTitle}>Descripción</Text>
           <Text style={styles.description}>{product.description}</Text>
         </Card>
 
         <Card style={styles.detailsCard}>
-          <Text style={styles.sectionTitle}>Product Details</Text>
+          <Text style={styles.sectionTitle}>Detalles del Producto</Text>
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Product ID:</Text>
+            <Text style={styles.detailLabel}>ID del Producto:</Text>
             <Text style={styles.detailValue}>{product.id}</Text>
           </View>
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Price:</Text>
+            <Text style={styles.detailLabel}>Precio:</Text>
             <Text style={styles.detailValue}>${product.price.toFixed(2)}</Text>
           </View>
         </Card>
 
         <View style={styles.actionsContainer}>
           <Button
-            title="Add to Cart"
-            onPress={() => {}}
+            title="Agregar al Carrito"
+            onPress={() => { }}
             variant="primary"
             fullWidth
             style={styles.actionButton}
           />
           <Button
-            title="Buy Now"
-            onPress={() => {}}
+            title="Comprar Ahora"
+            onPress={() => { }}
             variant="secondary"
             fullWidth
             style={styles.actionButton}

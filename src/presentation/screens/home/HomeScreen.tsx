@@ -10,43 +10,43 @@ const HomeScreen: React.FC = () => {
 
   return (
     <Container>
-      <Header title="Home" />
+      <Header title="Inicio" />
       <ScrollView style={styles.content}>
         <Card style={styles.welcomeCard}>
-          <Text style={styles.welcomeTitle}>Welcome, {user?.name || 'User'}!</Text>
+          <Text style={styles.welcomeTitle}>¡Bienvenido, {user?.name || 'Usuario'}!</Text>
           <Text style={styles.welcomeText}>
-            This is your home screen. You can navigate to different sections using the bottom tabs.
+            Esta es tu pantalla de inicio. Puedes navegar a diferentes secciones usando las pestañas inferiores.
           </Text>
         </Card>
 
         <Card style={styles.infoCard}>
-          <Text style={styles.infoTitle}>User Information</Text>
+          <Text style={styles.infoTitle}>Información del Usuario</Text>
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Email:</Text>
+            <Text style={styles.infoLabel}>Correo:</Text>
             <Text style={styles.infoValue}>{user?.email}</Text>
           </View>
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Name:</Text>
+            <Text style={styles.infoLabel}>Nombre:</Text>
             <Text style={styles.infoValue}>{user?.name}</Text>
           </View>
         </Card>
 
         <Card style={styles.actionsCard}>
-          <Text style={styles.actionsTitle}>Quick Actions</Text>
+          <Text style={styles.actionsTitle}>Acciones Rápidas</Text>
           <Button
-            title="View Products"
-            onPress={() => {}}
+            title="Ver Productos"
+            onPress={() => { }}
             variant="primary"
             style={styles.actionButton}
           />
           <Button
-            title="View Profile"
-            onPress={() => {}}
+            title="Ver Perfil"
+            onPress={() => { }}
             variant="outline"
             style={styles.actionButton}
           />
           <Button
-            title="Logout"
+            title="Cerrar Sesión"
             onPress={logout}
             variant="text"
             style={styles.actionButton}

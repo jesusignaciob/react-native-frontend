@@ -11,15 +11,15 @@ const ProfileScreen: React.FC = () => {
 
   const handleLogout = () => {
     Alert.alert(
-      'Logout',
-      'Are you sure you want to logout?',
+      'Cerrar Sesión',
+      '¿Estás seguro de que quieres cerrar sesión?',
       [
         {
-          text: 'Cancel',
+          text: 'Cancelar',
           style: 'cancel',
         },
         {
-          text: 'Logout',
+          text: 'Cerrar Sesión',
           style: 'destructive',
           onPress: logout,
         },
@@ -30,9 +30,9 @@ const ProfileScreen: React.FC = () => {
   if (!user) {
     return (
       <Container>
-        <Header title="Profile" />
+        <Header title="Perfil" />
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>No user data available</Text>
+          <Text style={styles.emptyText}>No hay datos de usuario disponibles</Text>
         </View>
       </Container>
     );
@@ -40,7 +40,7 @@ const ProfileScreen: React.FC = () => {
 
   return (
     <Container>
-      <Header title="Profile" />
+      <Header title="Perfil" />
       <ScrollView style={styles.content}>
         <Card style={styles.profileCard}>
           <View style={styles.avatarContainer}>
@@ -55,21 +55,21 @@ const ProfileScreen: React.FC = () => {
         </Card>
 
         <Card style={styles.detailsCard}>
-          <Text style={styles.sectionTitle}>Account Details</Text>
+          <Text style={styles.sectionTitle}>Detalles de la Cuenta</Text>
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>User ID:</Text>
+            <Text style={styles.detailLabel}>ID de Usuario:</Text>
             <Text style={styles.detailValue}>{user.id}</Text>
           </View>
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Email:</Text>
+            <Text style={styles.detailLabel}>Correo:</Text>
             <Text style={styles.detailValue}>{user.email}</Text>
           </View>
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Name:</Text>
+            <Text style={styles.detailLabel}>Nombre:</Text>
             <Text style={styles.detailValue}>{user.name}</Text>
           </View>
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Member since:</Text>
+            <Text style={styles.detailLabel}>Miembro desde:</Text>
             <Text style={styles.detailValue}>
               {formatDate(user.createdAt, 'long')}
             </Text>
@@ -77,21 +77,21 @@ const ProfileScreen: React.FC = () => {
         </Card>
 
         <Card style={styles.actionsCard}>
-          <Text style={styles.sectionTitle}>Actions</Text>
+          <Text style={styles.sectionTitle}>Acciones</Text>
           <Button
-            title="Edit Profile"
-            onPress={() => {}}
+            title="Editar Perfil"
+            onPress={() => { }}
             variant="outline"
             style={styles.actionButton}
           />
           <Button
-            title="Change Password"
-            onPress={() => {}}
+            title="Cambiar Contraseña"
+            onPress={() => { }}
             variant="outline"
             style={styles.actionButton}
           />
           <Button
-            title="Logout"
+            title="Cerrar Sesión"
             onPress={handleLogout}
             variant="text"
             style={[styles.actionButton, styles.logoutButton]}

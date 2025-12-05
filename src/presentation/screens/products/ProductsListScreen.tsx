@@ -32,20 +32,20 @@ const ProductsListScreen: React.FC = () => {
       const mockProducts: Product[] = [
         {
           id: '1',
-          name: 'Product 1',
-          description: 'This is a sample product description',
+          name: 'Producto 1',
+          description: 'Esta es una descripción de producto de ejemplo',
           price: 29.99,
         },
         {
           id: '2',
-          name: 'Product 2',
-          description: 'Another sample product with more details',
+          name: 'Producto 2',
+          description: 'Otro producto de ejemplo con más detalles',
           price: 49.99,
         },
         {
           id: '3',
-          name: 'Product 3',
-          description: 'A third product for demonstration',
+          name: 'Producto 3',
+          description: 'Un tercer producto para demostración',
           price: 79.99,
         },
       ];
@@ -76,10 +76,10 @@ const ProductsListScreen: React.FC = () => {
 
   return (
     <Container>
-      <Header title="Products" />
+      <Header title="Productos" />
       {loading ? (
         <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading products...</Text>
+          <Text style={styles.loadingText}>Cargando productos...</Text>
         </View>
       ) : (
         <FlatList
@@ -89,7 +89,7 @@ const ProductsListScreen: React.FC = () => {
           contentContainerStyle={styles.listContent}
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
-              <Text style={styles.emptyText}>No products available</Text>
+              <Text style={styles.emptyText}>No hay productos disponibles</Text>
             </View>
           }
         />
