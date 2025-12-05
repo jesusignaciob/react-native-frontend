@@ -12,18 +12,18 @@ export class ClerkAuthService implements IAuthService {
     private signIn: ReturnType<typeof useSignIn>['signIn'];
     private signUp: ReturnType<typeof useSignUp>['signUp'];
     private auth: ReturnType<typeof useAuth>;
-    private user: ReturnType<typeof useUser>['user'];
+    private setActive: ReturnType<typeof useSignIn>['setActive'];
 
     constructor(
         signIn: ReturnType<typeof useSignIn>['signIn'],
         signUp: ReturnType<typeof useSignUp>['signUp'],
         auth: ReturnType<typeof useAuth>,
-        user: ReturnType<typeof useUser>['user']
+        setActive: ReturnType<typeof useSignIn>['setActive']
     ) {
         this.signIn = signIn;
         this.signUp = signUp;
         this.auth = auth;
-        this.user = user;
+        this.setActive = setActive;
     }
 
     /**
@@ -40,8 +40,11 @@ export class ClerkAuthService implements IAuthService {
                 password: credentials.password,
             });
 
-            // Clerk automatically activates the session
-            if (result.status !== 'complete') {
+            if (result.status === 'complete') {
+                if (this.setActive) {
+                    await this.setActive({ session: result.createdSessionId });
+                }
+            } else {
                 throw new AuthError('Sign in incomplete', AuthErrorCode.UNKNOWN_ERROR);
             }
         } catch (error) {
@@ -80,8 +83,11 @@ export class ClerkAuthService implements IAuthService {
                 );
             }
 
-            // Clerk automatically activates the session
-            if (result.status !== 'complete') {
+            if (result.status === 'complete') {
+                if (this.setActive) {
+                    await this.setActive({ session: result.createdSessionId });
+                }
+            } else {
                 throw new AuthError('Sign up incomplete', AuthErrorCode.UNKNOWN_ERROR);
             }
         } catch (error) {

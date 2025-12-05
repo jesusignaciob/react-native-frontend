@@ -11,8 +11,8 @@ import { theme } from '@infrastructure/theme';
 import { AuthStackParamList } from '../../navigation/AppNavigator';
 
 const loginSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(1, 'Password is required'),
+  email: z.string().email('Dirección de correo electrónico no válida'),
+  password: z.string().min(1, 'La contraseña es requerida'),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -43,7 +43,7 @@ const LoginScreen: React.FC = () => {
       await login(data.email, data.password);
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : 'Login failed. Please try again.';
+        err instanceof Error ? err.message : 'Inicio de sesión fallido. Por favor, inténtalo de nuevo.';
       setLocalError(errorMessage);
     }
   };
@@ -57,8 +57,8 @@ const LoginScreen: React.FC = () => {
         style={styles.container}
       >
         <View style={styles.content}>
-          <Text style={styles.title}>Welcome Back</Text>
-          <Text style={styles.subtitle}>Sign in to continue</Text>
+          <Text style={styles.title}>Bienvenido de nuevo</Text>
+          <Text style={styles.subtitle}>Inicia sesión para continuar</Text>
 
           {displayError && (
             <View style={styles.errorContainer}>
@@ -71,8 +71,8 @@ const LoginScreen: React.FC = () => {
             name="email"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
-                label="Email"
-                placeholder="Enter your email"
+                label="Correo Electrónico"
+                placeholder="Introduce tu correo electrónico"
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
@@ -88,8 +88,8 @@ const LoginScreen: React.FC = () => {
             name="password"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
-                label="Password"
-                placeholder="Enter your password"
+                label="Contraseña"
+                placeholder="Introduce tu contraseña"
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
@@ -100,7 +100,7 @@ const LoginScreen: React.FC = () => {
           />
 
           <Button
-            title="Sign In"
+            title="Iniciar Sesión"
             onPress={handleSubmit(onSubmit)}
             loading={isLoading}
             fullWidth
@@ -108,12 +108,12 @@ const LoginScreen: React.FC = () => {
           />
 
           <View style={styles.footer}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
+            <Text style={styles.footerText}>¿No tienes una cuenta? </Text>
             <Text
               style={styles.linkText}
               onPress={() => navigation.navigate('Register')}
             >
-              Sign Up
+              Regístrate
             </Text>
           </View>
         </View>

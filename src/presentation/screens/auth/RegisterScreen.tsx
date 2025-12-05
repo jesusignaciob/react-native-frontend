@@ -12,18 +12,18 @@ import { AuthStackParamList } from '../../navigation/AppNavigator';
 
 const registerSchema = z
   .object({
-    name: z.string().min(2, 'Name must be at least 2 characters'),
-    email: z.string().email('Invalid email address'),
+    name: z.string().min(2, 'El nombre debe tener al menos 2 caracteres'),
+    email: z.string().email('Dirección de correo electrónico no válida'),
     password: z
       .string()
-      .min(8, 'Password must be at least 8 characters')
-      .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-      .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-      .regex(/[0-9]/, 'Password must contain at least one number'),
+      .min(8, 'La contraseña debe tener al menos 8 caracteres')
+      .regex(/[A-Z]/, 'La contraseña debe contener al menos una letra mayúscula')
+      .regex(/[a-z]/, 'La contraseña debe contener al menos una letra minúscula')
+      .regex(/[0-9]/, 'La contraseña debe contener al menos un número'),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords don't match",
+    message: "Las contraseñas no coinciden",
     path: ['confirmPassword'],
   });
 
@@ -57,7 +57,7 @@ const RegisterScreen: React.FC = () => {
       await register(data.email, data.password, data.name);
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : 'Registration failed. Please try again.';
+        err instanceof Error ? err.message : 'Registro fallido. Por favor, inténtalo de nuevo.';
       setLocalError(errorMessage);
     }
   };
@@ -75,8 +75,8 @@ const RegisterScreen: React.FC = () => {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.content}>
-            <Text style={styles.title}>Create Account</Text>
-            <Text style={styles.subtitle}>Sign up to get started</Text>
+            <Text style={styles.title}>Crear Cuenta</Text>
+            <Text style={styles.subtitle}>Regístrate para comenzar</Text>
 
             {displayError && (
               <View style={styles.errorContainer}>
@@ -89,8 +89,8 @@ const RegisterScreen: React.FC = () => {
               name="name"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
-                  label="Name"
-                  placeholder="Enter your name"
+                  label="Nombre"
+                  placeholder="Introduce tu nombre"
                   value={value}
                   onChangeText={onChange}
                   onBlur={onBlur}
@@ -105,8 +105,8 @@ const RegisterScreen: React.FC = () => {
               name="email"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
-                  label="Email"
-                  placeholder="Enter your email"
+                  label="Correo Electrónico"
+                  placeholder="Introduce tu correo electrónico"
                   value={value}
                   onChangeText={onChange}
                   onBlur={onBlur}
@@ -122,8 +122,8 @@ const RegisterScreen: React.FC = () => {
               name="password"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
-                  label="Password"
-                  placeholder="Enter your password"
+                  label="Contraseña"
+                  placeholder="Introduce tu contraseña"
                   value={value}
                   onChangeText={onChange}
                   onBlur={onBlur}
@@ -138,8 +138,8 @@ const RegisterScreen: React.FC = () => {
               name="confirmPassword"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
-                  label="Confirm Password"
-                  placeholder="Confirm your password"
+                  label="Confirmar Contraseña"
+                  placeholder="Confirma tu contraseña"
                   value={value}
                   onChangeText={onChange}
                   onBlur={onBlur}
@@ -150,7 +150,7 @@ const RegisterScreen: React.FC = () => {
             />
 
             <Button
-              title="Sign Up"
+              title="Registrarse"
               onPress={handleSubmit(onSubmit)}
               loading={isLoading}
               fullWidth
@@ -158,12 +158,12 @@ const RegisterScreen: React.FC = () => {
             />
 
             <View style={styles.footer}>
-              <Text style={styles.footerText}>Already have an account? </Text>
+              <Text style={styles.footerText}>¿Ya tienes una cuenta? </Text>
               <Text
                 style={styles.linkText}
                 onPress={() => navigation.navigate('Login')}
               >
-                Sign In
+                Iniciar Sesión
               </Text>
             </View>
           </View>

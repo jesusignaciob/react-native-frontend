@@ -10,6 +10,7 @@ export interface User {
   imageUrl?: string;
   firstName?: string;
   lastName?: string;
+  role?: 'admin' | 'seller';
 }
 
 export interface AuthTokens {

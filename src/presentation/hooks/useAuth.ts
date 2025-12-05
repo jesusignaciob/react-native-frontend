@@ -43,9 +43,12 @@ export const useAuth = () => {
   // Sync Clerk user with store only when dependencies are ready
   useEffect(() => {
     if (isLoaded && dependenciesInjected.current && clerkUser) {
-      initializeAuth();
+      // Only initialize if we don't have a user or if the user ID has changed
+      if (user?.id !== clerkUser.id) {
+        initializeAuth();
+      }
     }
-  }, [isLoaded, clerkUser]); // Removed initializeAuth from deps to prevent loop
+  }, [isLoaded, clerkUser?.id, user?.id]);
 
   return {
     user,

@@ -30,14 +30,20 @@ export class ClerkAuthRepository implements IAuthRepository {
             // Sign in through auth service
             await this.authService.signInWithEmail(credentials);
 
-            // Wait a moment for Clerk to update its state
-            await new Promise(resolve => setTimeout(resolve, 500));
+            // Poll for user update (max 5 seconds)
+            let user = null;
+            let attempts = 0;
+            while (!user && attempts < 10) {
+                await new Promise(resolve => setTimeout(resolve, 500));
+                user = await this.getCurrentUser();
+                attempts++;
+                if (!user) console.log(`Polling for user... attempt ${attempts}`);
+            }
 
-            // Get current user
-            const user = await this.getCurrentUser();
             if (!user) {
+                console.warn('Login successful but user data not available yet. Using temp user.');
                 // If still no user, create a minimal user object
-                // The user will be fully populated on next app load
+                // The user will be fully populated on next app load or when useUser updates
                 return {
                     user: {
                         id: 'temp',
@@ -45,6 +51,7 @@ export class ClerkAuthRepository implements IAuthRepository {
                         name: credentials.email.split('@')[0],
                         createdAt: new Date(),
                         updatedAt: new Date(),
+                        // role: 'seller', // Removed default role
                     },
                     tokens: undefined,
                 };

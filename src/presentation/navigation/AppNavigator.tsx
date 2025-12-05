@@ -9,10 +9,14 @@ import { ProfileScreen } from '../screens/profile';
 import { ProductsListScreen, ProductDetailScreen } from '../screens/products';
 import { theme } from '@infrastructure/theme';
 
+import { ClientListScreen, ClientDetailScreen } from '../screens/clients';
+import { AdminUploadScreen } from '../screens/admin';
+
 export type RootStackParamList = {
   Auth: undefined;
   Main: undefined;
   ProductDetail: { productId: string };
+  ClientDetail: { clientId: string };
 };
 
 export type AuthStackParamList = {
@@ -24,6 +28,8 @@ export type MainTabParamList = {
   Home: undefined;
   Products: undefined;
   Profile: undefined;
+  Clients: undefined;
+  AdminUpload: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -44,6 +50,12 @@ const AuthNavigator = () => {
 };
 
 const MainNavigator = () => {
+  const { user } = useAuth();
+  console.log('Current User in Navigator:', JSON.stringify(user, null, 2));
+  const isSeller = user?.role === 'seller';
+  const isAdmin = user?.role === 'admin';
+  console.log('Is Seller:', isSeller, 'Is Admin:', isAdmin);
+
   return (
     <MainTab.Navigator
       screenOptions={{
@@ -62,6 +74,24 @@ const MainNavigator = () => {
           tabBarLabel: 'Home',
         }}
       />
+      {isSeller && (
+        <MainTab.Screen
+          name="Clients"
+          component={ClientListScreen}
+          options={{
+            tabBarLabel: 'Clientes',
+          }}
+        />
+      )}
+      {isAdmin && (
+        <MainTab.Screen
+          name="AdminUpload"
+          component={AdminUploadScreen}
+          options={{
+            tabBarLabel: 'Carga Excel',
+          }}
+        />
+      )}
       <MainTab.Screen
         name="Products"
         component={ProductsListScreen}
@@ -104,6 +134,14 @@ const AppNavigator: React.FC = () => {
               options={{
                 headerShown: true,
                 title: 'Product Details',
+              }}
+            />
+            <Stack.Screen
+              name="ClientDetail"
+              component={ClientDetailScreen}
+              options={{
+                headerShown: true,
+                title: 'Detalle del Cliente',
               }}
             />
           </>

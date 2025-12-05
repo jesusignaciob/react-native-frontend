@@ -10,6 +10,9 @@ export class ClerkUserMapper {
      * Convert Clerk User to domain User
      */
     static toDomain(clerkUser: UserResource): User {
+        console.log('Mapping Clerk User:', clerkUser.id);
+        console.log('Public Metadata:', JSON.stringify(clerkUser.publicMetadata, null, 2));
+
         const email = clerkUser.emailAddresses[0]?.emailAddress || '';
         const firstName = clerkUser.firstName || '';
         const lastName = clerkUser.lastName || '';
@@ -27,6 +30,7 @@ export class ClerkUserMapper {
             imageUrl: clerkUser.imageUrl,
             firstName: clerkUser.firstName || undefined,
             lastName: clerkUser.lastName || undefined,
+            role: (clerkUser.publicMetadata?.role as 'admin' | 'seller') || undefined,
         };
     }
 

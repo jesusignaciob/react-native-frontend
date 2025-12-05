@@ -173,6 +173,11 @@ sudo npm install -g expo-cli
 
 **Note**: The project works perfectly fine without installing Expo CLI globally. All commands in `package.json` scripts use the local Expo installation.
 
+
+## Documentation
+
+- [User Stories & Requirements](docs/user-stories.md)
+
 ## License
 
 See LICENSE file for details.
